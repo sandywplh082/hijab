@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hijab Store - Belanja Hijab Terpercaya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #42b549;
+            --primary-hover: #35a03b;
+            --secondary: #6bc472;
+            --bg: #f5f8f6;
+            --text: #333;
+            --text-light: #666;
+            --card-bg: #ffffff;
+            --border: #e0e0e0;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-hover: 0 4px 16px rgba(66,181,73,0.15);
+            --discount: #ff424f;
+            --rating: #ffc107;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        /* Header dengan Search Bar */
+        .top-header {
+            background: var(--primary);
+            padding: 0.8rem 0;
+            color: white;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .search-container {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 0.75rem 3rem 0.75rem 1rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            padding: 0 1.5rem;
+            background: var(--primary-hover);
+            border: none;
+            border-radius: 0 4px 4px 0;
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .search-btn:hover {
+            background: var(--primary-hover);
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .header-icon {
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-decoration: none;
+            position: relative;
+        }
+        
+        .header-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ffd700;
+            color: var(--text);
+            font-size: 0.7rem;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+        }
+        
+        .cart-badge.hidden {
+            display: none;
+        }
+        
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        
+        .nav-content::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .nav-content a {
+            text-decoration: none;
+            color: var(--text);
+            padding: 1rem 0;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: color 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .nav-content a:hover,
+        .nav-content a.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        /* Banner Carousel */
+        .banner-section {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+        
+        .banner {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .banner-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        
+        /* Kategori */
+        .categories {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+        }
+        
+        .category-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+        
+        .category-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .category-item.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .category-item.active .category-icon {
+            color: white;
+        }
+        
+        .category-item.active .category-name {
+            color: white;
+        }
+        
+        .product-card.hidden {
+            display: none;
+        }
+        
+        .category-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .category-name {
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        
+        /* Products Section */
+        .products-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        
+        .filter-buttons::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .product-image-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            overflow: hidden;
+            background: #f8f8f8;
+        }
+        
+        .product-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+        
+        .discount-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--discount);
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .wishlist-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+        
+        .wishlist-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .product-info {
+            padding: 1rem;
+        }
+        
+        .product-name {
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 2.8rem;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stars {
+            color: var(--rating);
+            font-size: 0.85rem;
+        }
+        
+        .rating-text {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .current-price {
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .old-price {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            text-decoration: line-through;
+        }
+        
+        .product-sold {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 0.7rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 0.5rem;
+        }
+        
+        .add-to-cart:hover {
+            background: var(--primary-hover);
+            transform: scale(1.02);
+        }
+        
+        
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            margin-top: 4rem;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+                gap: 0.8rem;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
+            
+            .search-container {
+                order: 3;
+                width: 100%;
+                max-width: 100%;
+                margin-top: 0.5rem;
+            }
+            
+            .search-box {
+                font-size: 0.9rem;
+                padding: 0.6rem 2.5rem 0.6rem 0.8rem;
+            }
+            
+            .search-btn {
+                padding: 0 1rem;
+            }
+            
+            .header-actions {
+                gap: 1rem;
+            }
+            
+            .nav-content {
+                gap: 1rem;
+                padding: 0 0.5rem;
+            }
+            
+            .nav-content a {
+                font-size: 0.9rem;
+                padding: 0.8rem 0;
+            }
+            
+            .banner {
+                height: 180px;
+                font-size: 1.3rem;
+                margin: 1rem auto;
+            }
+            
+            .banner-content h2 {
+                font-size: 1.2rem;
+            }
+            
+            .banner-content p {
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.1rem;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+                gap: 0.8rem;
+            }
+            
+            .category-item {
+                padding: 0.8rem 0.5rem;
+            }
+            
+            .category-icon {
+                font-size: 1.5rem;
+            }
+            
+            .category-name {
+                font-size: 0.75rem;
+            }
+            
+            .products-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .filter-buttons {
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+            
+            .filter-btn {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.8rem;
+                white-space: nowrap;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 1rem;
+            }
+            
+            .product-name {
+                font-size: 0.85rem;
+                min-height: 2.4rem;
+            }
+            
+            .current-price {
+                font-size: 1rem;
+            }
+            
+            .old-price {
+                font-size: 0.8rem;
+            }
+            
+            .product-sold {
+                font-size: 0.75rem;
+            }
+            
+            .add-to-cart {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-content {
+                padding: 0.5rem 1rem;
+            }
+            
+            .logo {
+                font-size: 1rem;
+            }
+            
+            .search-box {
+                font-size: 0.85rem;
+                padding: 0.5rem 2rem 0.5rem 0.7rem;
+            }
+            
+            .header-actions {
+                gap: 0.8rem;
+            }
+            
+            .header-icon {
+                font-size: 1.1rem;
+            }
+            
+            .nav-content {
+                gap: 0.8rem;
+                padding: 0 0.5rem;
+            }
+            
+            .nav-content a {
+                font-size: 0.8rem;
+                padding: 0.7rem 0;
+            }
+            
+            .banner {
+                height: 150px;
+                font-size: 1rem;
+                border-radius: 8px;
+            }
+            
+            .banner-content h2 {
+                font-size: 1rem;
+            }
+            
+            .banner-content p {
+                font-size: 0.8rem;
+            }
+            
+            .section-title {
+                font-size: 1rem;
+                margin-bottom: 0.8rem;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.6rem;
+            }
+            
+            .category-item {
+                padding: 0.6rem 0.3rem;
+            }
+            
+            .category-icon {
+                font-size: 1.3rem;
+                margin-bottom: 0.3rem;
+            }
+            
+            .category-name {
+                font-size: 0.7rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.8rem;
+            }
+            
+            .product-image-wrapper {
+                padding-top: 100%;
+            }
+            
+            .product-info {
+                padding: 0.8rem;
+            }
+            
+            .product-name {
+                font-size: 0.8rem;
+                min-height: 2.2rem;
+                margin-bottom: 0.4rem;
+            }
+            
+            .product-rating {
+                margin-bottom: 0.4rem;
+            }
+            
+            .stars {
+                font-size: 0.75rem;
+            }
+            
+            .rating-text {
+                font-size: 0.7rem;
+            }
+            
+            .current-price {
+                font-size: 0.95rem;
+            }
+            
+            .old-price {
+                font-size: 0.75rem;
+            }
+            
+            .product-sold {
+                font-size: 0.7rem;
+            }
+            
+            .add-to-cart {
+                padding: 0.5rem;
+                font-size: 0.85rem;
+            }
+            
+            .discount-badge {
+                font-size: 0.65rem;
+                padding: 0.2rem 0.4rem;
+            }
+            
+            .wishlist-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 0.9rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .footer-section h3 {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Header dengan Search -->
+    <div class="top-header">
+        <div class="header-content">
+            <a href="index.html" class="logo" style="text-decoration: none; color: white;">
+                <i class="fas fa-store"></i>
+                <span>Hijab Store</span>
+            </a>
+            <div class="search-container">
+                <input type="text" class="search-box" placeholder="Cari hijab, pashmina, atau produk lainnya...">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <div class="header-actions">
+                <a href="cart.html" class="header-icon" title="Keranjang" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge hidden" id="cartBadge">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <a href="#" class="nav-link active" data-nav="home">Home</a>
+            <a href="#" class="nav-link" data-nav="all">Semua Produk</a>
+            <a href="#" class="nav-link" data-nav="segi-empat">Hijab Segi Empat</a>
+            <a href="#" class="nav-link" data-nav="pashmina">Pashmina</a>
+            <a href="#" class="nav-link" data-nav="instan">Instan Hijab</a>
+            <a href="#" class="nav-link" data-nav="motif">Hijab Motif</a>
+            <a href="#" class="nav-link" data-nav="sale">Sale</a>
+            <a href="#" class="nav-link" data-nav="premium">Premium</a>
+        </div>
+    </nav>
+    
+    <!-- Banner -->
+    <div class="banner-section">
+        <div class="banner">
+            <div class="banner-content">
+                <h2>🎉 Flash Sale! Diskon Hingga 50%</h2>
+                <p style="font-size: 1rem; margin-top: 0.5rem;">Koleksi Hijab Terbaru & Terlengkap</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Kategori -->
+    <div class="categories">
+        <h2 class="section-title">Kategori Populer</h2>
+        <div class="category-grid">
+            <div class="category-item active" data-category="all">
+                <div class="category-icon"><i class="fas fa-th"></i></div>
+                <div class="category-name">Semua</div>
+            </div>
+            <div class="category-item" data-category="segi-empat">
+                <div class="category-icon"><i class="fas fa-square"></i></div>
+                <div class="category-name">Segi Empat</div>
+            </div>
+            <div class="category-item" data-category="pashmina">
+                <div class="category-icon"><i class="fas fa-tshirt"></i></div>
+                <div class="category-name">Pashmina</div>
+            </div>
+            <div class="category-item" data-category="instan">
+                <div class="category-icon"><i class="fas fa-hat-cowboy"></i></div>
+                <div class="category-name">Instan</div>
+            </div>
+            <div class="category-item" data-category="motif">
+                <div class="category-icon"><i class="fas fa-palette"></i></div>
+                <div class="category-name">Motif</div>
+            </div>
+            <div class="category-item" data-category="premium">
+                <div class="category-icon"><i class="fas fa-gem"></i></div>
+                <div class="category-name">Premium</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Products -->
+    <div class="products-section">
+        <div class="products-header">
+            <h2 class="section-title">Produk Terlaris</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active">Semua</button>
+                <button class="filter-btn">Terbaru</button>
+                <button class="filter-btn">Terlaris</button>
+                <button class="filter-btn">Harga</button>
+            </div>
+        </div>
+        
+        <div class="products-grid" id="productsGrid">
+            <div class="product-card" data-product-id="1" data-category="segi-empat" data-price="28000" data-sold="1200" data-date="2024-01-15">
+                <div class="product-image-wrapper">
+                    <img src="pashminapremium.png" alt="Hijab Segi Empat" class="product-image">
+                    <div class="discount-badge">-30%</div>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Hijab Segi Empat Premium - Bahan Katun Rayon</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">(4.8)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">Rp28.000</span>
+                        <span class="old-price">Rp40.000</span>
+                    </div>
+                    <div class="product-sold">Terjual 1.2rb+</div>
+                    <button class="add-to-cart" data-name="Hijab Segi Empat Premium" data-price="28000" data-image="pashminapremium.png" data-link="https://vt.tokopedia.com/t/ZSHwumALqF3bQ-0UmxG/">+ Keranjang</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-product-id="2" data-category="pashmina" data-price="32000" data-sold="2500" data-date="2024-01-10">
+                <div class="product-image-wrapper">
+                    <img src="pashminarayon.png" alt="Pashmina Ceruti" class="product-image">
+                    <div class="discount-badge">-25%</div>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Pashmina Ceruti Lux - Warna Soft Pastel</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">(4.9)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">Rp32.000</span>
+                        <span class="old-price">Rp43.000</span>
+                    </div>
+                    <div class="product-sold">Terjual 2.5rb+</div>
+                    <button class="add-to-cart" data-name="Pashmina Ceruti Lux" data-price="32000" data-image="pashminarayon.png" data-link="https://vt.tokopedia.com/t/ZSHwumHaC1Tnt-RryOj/">+ Keranjang</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-product-id="3" data-category="instan" data-price="25000" data-sold="3100" data-date="2024-01-20">
+                <div class="product-image-wrapper">
+                    <img src="pashminacringkle.png" alt="Instan Hijab" class="product-image">
+                    <div class="discount-badge">-40%</div>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Instan Hijab Ready to Wear - Praktis & Nyaman</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="rating-text">(4.6)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">Rp25.000</span>
+                        <span class="old-price">Rp42.000</span>
+                    </div>
+                    <div class="product-sold">Terjual 3.1rb+</div>
+                    <button class="add-to-cart" data-name="Instan Hijab Ready to Wear" data-price="25000" data-image="pashminacringkle.png" data-link="https://vt.tokopedia.com/t/ZSHwumQr14dhX-ONn5E/">+ Keranjang</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-product-id="4" data-category="motif" data-price="35000" data-sold="890" data-date="2024-01-12">
+                <div class="product-image-wrapper">
+                    <img src="pashminacoltech.png" alt="Hijab Motif Bunga" class="product-image">
+                    <div class="discount-badge">-20%</div>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Hijab Motif Bunga - Desain Eksklusif</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">(4.7)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">Rp35.000</span>
+                        <span class="old-price">Rp44.000</span>
+                    </div>
+                    <div class="product-sold">Terjual 890+</div>
+                    <button class="add-to-cart" data-name="Hijab Motif Bunga" data-price="35000" data-image="pashminacoltech.png" data-link="https://vt.tokopedia.com/t/ZSHwumXsyschG-V6ksI/">+ Keranjang</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-product-id="5" data-category="pashmina" data-price="30000" data-sold="1800" data-date="2024-01-18">
+                <div class="product-image-wrapper">
+                    <img src="pashminaturkis.png" alt="Pashmina Turkis" class="product-image">
+                    <div class="discount-badge">-35%</div>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Pashmina Turkis Premium - Warna Soft & Elegan</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">(4.9)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">Rp30.000</span>
+                        <span class="old-price">Rp46.000</span>
+                    </div>
+                    <div class="product-sold">Terjual 1.8rb+</div>
+                    <button class="add-to-cart" data-name="Pashmina Turkis Premium" data-price="30000" data-image="pashminaturkis.png" data-link="https://vt.tokopedia.com/t/ZSHw9BhRAAMw6-5DiJa/">+ Keranjang</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-product-id="6" data-category="instan" data-price="27000" data-sold="950" data-date="2024-01-22">
+                <div class="product-image-wrapper">
+                    <img src="hijabinstan.png" alt="Hijab Instan" class="product-image">
+                    <div class="discount-badge">-15%</div>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Hijab Instan Ready to Wear - Praktis & Nyaman</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="rating-text">(4.5)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">Rp27.000</span>
+                        <span class="old-price">Rp32.000</span>
+                    </div>
+                    <div class="product-sold">Terjual 950+</div>
+                    <button class="add-to-cart" data-name="Hijab Instan Ready to Wear" data-price="27000" data-image="hijabinstan.png" data-link="https://vt.tokopedia.com/t/ZSHw9BS2aWyJA-3GneU/">+ Keranjang</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-product-id="7" data-category="motif" data-price="38000" data-sold="1500" data-date="2024-01-14">
+                <div class="product-image-wrapper">
+                    <img src="pashminamotif.png" alt="Pashmina Motif" class="product-image">
+                    <div class="discount-badge">-30%</div>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Pashmina Motif Eksklusif - Desain Cantik & Modern</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">(4.8)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">Rp38.000</span>
+                        <span class="old-price">Rp54.000</span>
+                    </div>
+                    <div class="product-sold">Terjual 1.5rb+</div>
+                    <button class="add-to-cart" data-name="Pashmina Motif Eksklusif" data-price="38000" data-image="pashminamotif.png" data-link="https://vt.tokopedia.com/t/ZSHw9BfJkdcjY-I2Mhg/">+ Keranjang</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-product-id="8" data-category="premium" data-price="45000" data-sold="1100" data-date="2024-01-16">
+                <div class="product-image-wrapper">
+                    <img src="paket3hijab.png" alt="Paket 3 Hijab" class="product-image">
+                    <div class="discount-badge">-25%</div>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Paket 3 Hijab Premium - Hemat & Lengkap</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="rating-text">(4.6)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">Rp45.000</span>
+                        <span class="old-price">Rp60.000</span>
+                    </div>
+                    <div class="product-sold">Terjual 1.1rb+</div>
+                    <button class="add-to-cart" data-name="Paket 3 Hijab Premium" data-price="45000" data-image="paket3hijab.png" data-link="https://vt.tokopedia.com/t/ZSHw9B5PJvW6C-4UQlC/">+ Keranjang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Tentang Kami</h3>
+                <ul>
+                    <li><a href="#">Tentang Hijab Store</a></li>
+                    <li><a href="#">Karir</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Bantuan</h3>
+                <ul>
+                    <li><a href="#">Cara Belanja</a></li>
+                    <li><a href="#">Pengiriman</a></li>
+                    <li><a href="#">Pengembalian</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Hubungi Kami</h3>
+                <ul>
+                    <li><a href="#">WhatsApp: 0812-3456-7890</a></li>
+                    <li><a href="#">Email: info@hijabstore.com</a></li>
+                    <li><a href="#">Alamat: Jakarta, Indonesia</a></li>
+                </ul>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Download App</h3>
+                <ul>
+                    <li><a href="#">App Store</a></li>
+                    <li><a href="#">Google Play</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hijab Store. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Cart Management
+        function getCart() {
+            const cart = localStorage.getItem('cart');
+            return cart ? JSON.parse(cart) : [];
+        }
+        
+        function saveCart(cart) {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+        }
+        
+        function addToCart(product) {
+            const cart = getCart();
+            const existingItem = cart.find(item => item.id === product.id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    link: product.link || null,
+                    quantity: 1
+                });
+            }
+            
+            saveCart(cart);
+        }
+        
+        function updateCartBadge() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const badge = document.getElementById('cartBadge');
+            
+            if (totalItems > 0) {
+                badge.textContent = totalItems;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+        
+        // Initialize cart badge
+        updateCartBadge();
+        
+        // Wishlist toggle
+        document.querySelectorAll('.wishlist-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('far')) {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    this.style.background = 'var(--primary)';
+                    this.style.color = 'white';
+                } else {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    this.style.background = 'rgba(255,255,255,0.9)';
+                    this.style.color = 'var(--text)';
+                }
+            });
+        });
+        
+        // Filter/Sort functionality
+        let currentFilter = 'all';
+        let currentCategory = 'all';
+        
+        function sortProducts(filterType) {
+            currentFilter = filterType;
+            const productsGrid = document.getElementById('productsGrid');
+            const products = Array.from(document.querySelectorAll('.product-card:not(.hidden)'));
+            
+            // Sort products based on filter type
+            products.sort((a, b) => {
+                switch(filterType) {
+                    case 'terbaru':
+                        const dateA = new Date(a.getAttribute('data-date'));
+                        const dateB = new Date(b.getAttribute('data-date'));
+                        return dateB - dateA; // Newest first
+                    
+                    case 'terlaris':
+                        const soldA = parseInt(a.getAttribute('data-sold'));
+                        const soldB = parseInt(b.getAttribute('data-sold'));
+                        return soldB - soldA; // Most sold first
+                    
+                    case 'harga':
+                        const priceA = parseInt(a.getAttribute('data-price'));
+                        const priceB = parseInt(b.getAttribute('data-price'));
+                        return priceA - priceB; // Lowest price first
+                    
+                    default: // 'all' or 'semua'
+                        return 0; // Keep original order
+                }
+            });
+            
+            // Re-append sorted products
+            products.forEach(product => {
+                productsGrid.appendChild(product);
+            });
+        }
+        
+        // Filter buttons click handler
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filterType = this.textContent.toLowerCase();
+                let filterValue = 'all';
+                
+                if (filterType.includes('terbaru')) {
+                    filterValue = 'terbaru';
+                } else if (filterType.includes('terlaris')) {
+                    filterValue = 'terlaris';
+                } else if (filterType.includes('harga')) {
+                    filterValue = 'harga';
+                }
+                
+                sortProducts(filterValue);
+            });
+        });
+        
+        function filterByCategory(category) {
+            currentCategory = category;
+            const products = document.querySelectorAll('.product-card');
+            
+            products.forEach(product => {
+                const productCategory = product.getAttribute('data-category');
+                
+                if (category === 'all' || productCategory === category) {
+                    product.classList.remove('hidden');
+                    product.style.display = '';
+                } else {
+                    product.classList.add('hidden');
+                    product.style.display = 'none';
+                }
+            });
+            
+            // Update active category
+            document.querySelectorAll('.category-item').forEach(item => {
+                if (item.getAttribute('data-category') === category) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Re-apply current filter after category change
+            if (currentFilter !== 'all') {
+                sortProducts(currentFilter);
+            }
+            
+            // Smooth scroll to products section
+            document.querySelector('.products-section').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'start' 
+            });
+        }
+        
+        // Category items click handler
+        document.querySelectorAll('.category-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const category = this.getAttribute('data-category');
+                filterByCategory(category);
+            });
+        });
+        
+        // Navbar navigation functionality
+        function handleNavClick(navType) {
+            // Update active nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-nav') === navType) {
+                    link.classList.add('active');
+                }
+            });
+            
+            switch(navType) {
+                case 'home':
+                    // Scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    // Reset filter
+                    filterByCategory('all');
+                    // Reset sort
+                    document.querySelectorAll('.filter-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                        if (btn.textContent.includes('Semua')) {
+                            btn.classList.add('active');
+                        }
+                    });
+                    sortProducts('all');
+                    break;
+                
+                case 'all':
+                    filterByCategory('all');
+                    break;
+                
+                case 'segi-empat':
+                case 'pashmina':
+                case 'instan':
+                case 'motif':
+                case 'premium':
+                    filterByCategory(navType);
+                    break;
+                
+                case 'sale':
+                    // Filter produk dengan diskon
+                    const products = document.querySelectorAll('.product-card');
+                    products.forEach(product => {
+                        const discountBadge = product.querySelector('.discount-badge');
+                        if (discountBadge) {
+                            product.classList.remove('hidden');
+                            product.style.display = '';
+                        } else {
+                            product.classList.add('hidden');
+                            product.style.display = 'none';
+                        }
+                    });
+                    
+                    // Update category active state
+                    document.querySelectorAll('.category-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // Scroll to products
+                    document.querySelector('.products-section').scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start' 
+                    });
+                    break;
+            }
+        }
+        
+        // Navbar links click handler
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const navType = this.getAttribute('data-nav');
+                handleNavClick(navType);
+            });
+        });
+        
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                
+                const productCard = this.closest('.product-card');
+                const productId = productCard.getAttribute('data-product-id');
+                const productName = this.getAttribute('data-name');
+                const productPrice = parseInt(this.getAttribute('data-price'));
+                const productImage = this.getAttribute('data-image');
+                const productLink = this.getAttribute('data-link');
+                
+                const product = {
+                    id: productId,
+                    name: productName,
+                    price: productPrice,
+                    image: productImage,
+                    link: productLink || null
+                };
+                
+                addToCart(product);
+                
+                // Animation feedback
+                const originalText = this.textContent;
+                this.textContent = '✓ Ditambahkan!';
+                this.style.background = '#35a03b';
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.background = 'var(--primary)';
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>

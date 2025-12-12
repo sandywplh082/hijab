@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - Hijab Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #42b549;
+            --primary-hover: #35a03b;
+            --secondary: #6bc472;
+            --bg: #f5f8f6;
+            --text: #333;
+            --text-light: #666;
+            --card-bg: #ffffff;
+            --border: #e0e0e0;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-hover: 0 4px 16px rgba(66,181,73,0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        .top-header {
+            background: var(--primary);
+            padding: 0.8rem 0;
+            color: white;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .header-icon {
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-decoration: none;
+            position: relative;
+        }
+        
+        .header-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ffd700;
+            color: var(--text);
+            font-size: 0.7rem;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+        }
+        
+        .cart-badge.hidden {
+            display: none;
+        }
+        
+        /* Cart Container */
+        .cart-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .cart-header {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .cart-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .cart-count {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* Cart Content */
+        .cart-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 1.5rem;
+        }
+        
+        .cart-items {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-light);
+        }
+        
+        .empty-cart i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--border);
+        }
+        
+        .empty-cart h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+        
+        .empty-cart a {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.8rem 2rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        
+        .empty-cart a:hover {
+            background: var(--primary-hover);
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-checkbox {
+            margin-top: 0.5rem;
+        }
+        
+        .item-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        
+        .item-details {
+            flex: 1;
+        }
+        
+        .item-name {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+        
+        .item-price {
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.3rem;
+        }
+        
+        .quantity-btn {
+            background: none;
+            border: none;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: background 0.2s;
+            color: var(--text);
+        }
+        
+        .quantity-btn:hover {
+            background: var(--bg);
+        }
+        
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .remove-btn {
+            color: var(--text-light);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        
+        .remove-btn:hover {
+            background: #fee;
+            color: var(--primary);
+        }
+        
+        .item-total {
+            text-align: right;
+            min-width: 120px;
+        }
+        
+        .item-total-price {
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Cart Summary */
+        .cart-summary {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .summary-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            color: var(--text);
+        }
+        
+        .summary-row.total {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--border);
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1rem;
+        }
+        
+        .checkout-btn:hover {
+            background: var(--primary-hover);
+            transform: scale(1.02);
+        }
+        
+        .checkout-btn:disabled {
+            background: var(--border);
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .continue-shopping:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .cart-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-summary {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 0.5rem 1rem;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
+            
+            .cart-header {
+                padding: 1rem;
+            }
+            
+            .cart-title {
+                font-size: 1.3rem;
+            }
+            
+            .cart-container {
+                padding: 0 0.8rem;
+            }
+            
+            .cart-items {
+                padding: 1rem;
+            }
+            
+            .cart-item {
+                padding: 1rem 0;
+                gap: 0.8rem;
+            }
+            
+            .item-image {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .item-name {
+                font-size: 0.9rem;
+            }
+            
+            .item-price {
+                font-size: 1rem;
+            }
+            
+            .cart-summary {
+                padding: 1rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .cart-item {
+                flex-wrap: wrap;
+            }
+            
+            .item-checkbox {
+                margin-top: 0;
+            }
+            
+            .item-image {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .item-details {
+                flex: 1;
+                min-width: 0;
+            }
+            
+            .item-name {
+                font-size: 0.85rem;
+            }
+            
+            .item-price {
+                font-size: 0.95rem;
+            }
+            
+            .item-total {
+                width: 100%;
+                text-align: left;
+                margin-top: 0.5rem;
+            }
+            
+            .item-total-price {
+                font-size: 1.1rem;
+            }
+            
+            .item-actions {
+                width: 100%;
+                justify-content: space-between;
+                margin-top: 0.5rem;
+            }
+            
+            .quantity-control {
+                padding: 0.2rem;
+            }
+            
+            .quantity-btn {
+                width: 24px;
+                height: 24px;
+                font-size: 0.8rem;
+            }
+            
+            .quantity-input {
+                width: 40px;
+                font-size: 0.85rem;
+            }
+            
+            .remove-btn {
+                font-size: 0.85rem;
+                padding: 0.4rem;
+            }
+            
+            .checkout-btn {
+                padding: 0.9rem;
+                font-size: 1rem;
+            }
+            
+            .cart-title {
+                font-size: 1.2rem;
+            }
+            
+            .cart-count {
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1rem;
+            }
+            
+            .header-icon {
+                font-size: 1.1rem;
+            }
+            
+            .cart-container {
+                margin: 1rem auto;
+                padding: 0 0.5rem;
+            }
+            
+            .cart-header {
+                padding: 0.8rem;
+            }
+            
+            .cart-items {
+                padding: 0.8rem;
+            }
+            
+            .cart-item {
+                padding: 0.8rem 0;
+            }
+            
+            .item-image {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .item-name {
+                font-size: 0.8rem;
+            }
+            
+            .item-price {
+                font-size: 0.9rem;
+            }
+            
+            .cart-summary {
+                padding: 0.8rem;
+            }
+            
+            .summary-title {
+                font-size: 1rem;
+            }
+            
+            .summary-row {
+                font-size: 0.9rem;
+            }
+            
+            .summary-row.total {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-store"></i>
+                <span>Hijab Store</span>
+            </a>
+            <div class="header-actions">
+                <a href="index.html" class="header-icon" title="Kembali">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <a href="cart.html" class="header-icon" title="Keranjang" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge hidden" id="cartBadge">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cart Container -->
+    <div class="cart-container">
+        <div class="cart-header">
+            <div>
+                <h1 class="cart-title">Keranjang Belanja</h1>
+                <p class="cart-count" id="cartCount">0 item</p>
+            </div>
+        </div>
+        
+        <div class="cart-content">
+            <!-- Cart Items -->
+            <div class="cart-items" id="cartItems">
+                <!-- Items will be loaded here -->
+            </div>
+            
+            <!-- Cart Summary -->
+            <div class="cart-summary">
+                <h2 class="summary-title">Ringkasan Belanja</h2>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">Rp0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Ongkir</span>
+                    <span>Gratis</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="total">Rp0</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn" disabled>Checkout</button>
+                <a href="index.html" class="continue-shopping">Lanjut Belanja</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Cart Management
+        function getCart() {
+            const cart = localStorage.getItem('cart');
+            return cart ? JSON.parse(cart) : [];
+        }
+        
+        function saveCart(cart) {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+            updateCartBadge();
+        }
+        
+        function updateCartBadge() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const badge = document.getElementById('cartBadge');
+            
+            if (totalItems > 0) {
+                badge.textContent = totalItems;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+        
+        function formatPrice(price) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(price);
+        }
+        
+        function renderCart() {
+            const cart = getCart();
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const subtotalEl = document.getElementById('subtotal');
+            const totalEl = document.getElementById('total');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Keranjang Belanja Kosong</h3>
+                        <p>Yuk, mulai belanja produk favoritmu!</p>
+                        <a href="index.html">Mulai Belanja</a>
+                    </div>
+                `;
+                cartCount.textContent = '0 item';
+                subtotalEl.textContent = 'Rp0';
+                totalEl.textContent = 'Rp0';
+                checkoutBtn.disabled = true;
+                return;
+            }
+            
+            let subtotal = 0;
+            let html = '';
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                
+                html += `
+                    <div class="cart-item" data-index="${index}">
+                        <div class="item-checkbox">
+                            <input type="checkbox" class="item-select" checked>
+                        </div>
+                        <img src="${item.image}" alt="${item.name}" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-price">${formatPrice(item.price)}</div>
+                            <div class="item-actions">
+                                <div class="quantity-control">
+                                    <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <input type="number" class="quantity-input" value="${item.quantity}" 
+                                           min="1" onchange="updateQuantityInput(${index}, this.value)">
+                                    <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                <button class="remove-btn" onclick="removeItem(${index})">
+                                    <i class="fas fa-trash"></i> Hapus
+                                </button>
+                            </div>
+                        </div>
+                        <div class="item-total">
+                            <div class="item-total-price">${formatPrice(itemTotal)}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItemsContainer.innerHTML = html;
+            cartCount.textContent = `${cart.length} item`;
+            subtotalEl.textContent = formatPrice(subtotal);
+            totalEl.textContent = formatPrice(subtotal);
+            checkoutBtn.disabled = false;
+        }
+        
+        function updateQuantity(index, change) {
+            const cart = getCart();
+            if (cart[index]) {
+                cart[index].quantity = Math.max(1, cart[index].quantity + change);
+                saveCart(cart);
+            }
+        }
+        
+        function updateQuantityInput(index, value) {
+            const cart = getCart();
+            if (cart[index]) {
+                cart[index].quantity = Math.max(1, parseInt(value) || 1);
+                saveCart(cart);
+            }
+        }
+        
+        function removeItem(index) {
+            if (confirm('Yakin ingin menghapus item ini dari keranjang?')) {
+                const cart = getCart();
+                cart.splice(index, 1);
+                saveCart(cart);
+            }
+        }
+        
+        // Checkout button
+        document.getElementById('checkoutBtn').addEventListener('click', function() {
+            const cart = getCart();
+            if (cart.length > 0) {
+                // Kumpulkan semua produk yang punya link Tokopedia
+                const productsWithLinks = cart.filter(item => item.link);
+                
+                if (productsWithLinks.length > 0) {
+                    // Buka semua link produk di tab baru
+                    productsWithLinks.forEach((item, index) => {
+                        // Delay sedikit untuk setiap link agar tidak di-block browser
+                        setTimeout(() => {
+                            window.open(item.link, '_blank');
+                        }, index * 200); // Delay 200ms per link
+                    });
+                    
+                    // Tampilkan notifikasi
+                    if (productsWithLinks.length === 1) {
+                        alert('Membuka halaman pembelian produk di Tokopedia...');
+                    } else {
+                        alert(`Membuka ${productsWithLinks.length} halaman pembelian produk di Tokopedia...`);
+                    }
+                } else {
+                    alert('Produk di keranjang belum memiliki link pembelian. Silakan hubungi admin untuk informasi lebih lanjut.');
+                }
+            }
+        });
+        
+        // Initialize
+        renderCart();
+        updateCartBadge();
+    </script>
+</body>
+</html>
